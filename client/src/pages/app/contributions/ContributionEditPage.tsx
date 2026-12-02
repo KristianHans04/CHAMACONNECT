@@ -25,8 +25,8 @@ interface ContributionRecord {
 }
 
 const schema = z.object({
-  amount: z.coerce.number().min(0, 'Amount must be positive'),
-  expectedAmount: z.coerce.number().min(0, 'Expected amount must be positive'),
+  amount: z.coerce.number<number>().min(0, 'Amount must be positive'),
+  expectedAmount: z.coerce.number<number>().min(0, 'Expected amount must be positive'),
   dueDate: z.string().min(1, 'Due date is required'),
   status: z.string().min(1, 'Select a status'),
   note: z.string().optional(),
